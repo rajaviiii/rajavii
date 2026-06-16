@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo '🔄 Checking out source code from SCM...'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo '🏗️ Building the application...'
+                // Replace with your actual build command
+                sh 'echo "Build completed successfully"'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo '🧪 Running tests...'
+                // Replace with real test command
+                sh 'echo "All tests passed successfully"'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ Pipeline executed successfully!'
+        }
+        failure {
+            echo '❌ Pipeline failed. Check logs.'
+        }
+    }
+}
